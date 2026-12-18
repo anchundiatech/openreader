@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/literata';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="es" data-theme="claro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Lee tus libros EPUB gratis, sin registro y sin guardar nada." />
+    <title>OpenReader</title>
+  </head>
+  <body>
+    <main id="inicio">
+      <label id="tapa">
+        <input id="archivo" type="file" accept=".epub,application/epub+zip" />
+        <span class="cinta" aria-hidden="true"></span>
+        <h1>OpenReader</h1>
+        <span class="etiqueta">
+          <strong>Elige un archivo .epub</strong>
+          <span>o suéltalo sobre el libro (máximo 30&nbsp;MB)</span>
+        </span>
+      </label>
+      <p id="estado" role="status"></p>
+      <p class="nota">
+        Gratis y sin cuenta. Tu libro se envía al servidor solo para convertirlo y no se guarda: al
+        cerrar o recargar la página desaparece.
+      </p>
+    </main>
+
+    <div id="lector" hidden>
+      <header>
+        <button id="ver-indice" class="plano" aria-expanded="false" aria-controls="indice">Índice</button>
+        <button id="ver-busqueda" class="plano" aria-expanded="false" aria-controls="busqueda" aria-label="Buscar en el libro">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        </button>
+        <div class="titulo">
+          <strong id="titulo"></strong>
+          <span id="autor"></span>
+        </div>
+        <button class="plano" popovertarget="ajustes" aria-label="Ajustes de lectura">Aa</button>
+        <button id="cerrar" class="plano">Cerrar</button>
+      </header>
+
+      <div id="ajustes" popover>
+        <div class="fila">
+          <button id="menor" aria-label="Reducir letra">A−</button>
+          <button id="mayor" aria-label="Aumentar letra">A+</button>
+        </div>
+        <fieldset class="fila">
+          <legend>Letra</legend>
+          <label><input type="radio" name="letra" value="literata" checked />Literata</label>
+          <label><input type="radio" name="letra" value="clasica" />Clásica</label>
+          <label><input type="radio" name="letra" value="palo" />Sin remates</label>
+        </fieldset>
+        <fieldset class="fila">
+          <legend>Interlineado</legend>
+          <label><input type="radio" name="linea" value="1.45" />Compacto</label>
+          <label><input type="radio" name="linea" value="1.65" checked />Normal</label>
+          <label><input type="radio" name="linea" value="1.95" />Amplio</label>
+        </fieldset>
+        <fieldset class="fila">
+          <legend>Papel</legend>
+          <label><input type="radio" name="tema" value="claro" checked />Claro</label>
+          <label><input type="radio" name="tema" value="sepia" />Sepia</label>
+          <label><input type="radio" name="tema" value="oscuro" />Oscuro</label>
+        </fieldset>
+      </div>
+
+      <nav id="indice" class="panel" aria-label="Índice del libro" hidden></nav>
+      <search id="busqueda" class="panel" hidden>
+        <input id="consulta" type="search" placeholder="Buscar en el libro" aria-label="Buscar en el libro" autocomplete="off" />
+        <p id="cuenta" role="status"></p>
+        <div id="resultados"></div>
+      </search>
+
+      <div id="mesa">
+        <button id="anterior" class="pasar" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <div id="libro">
+          <span id="cinta" class="cinta" aria-hidden="true"></span>
+          <div class="cabeceras" aria-hidden="true">
+            <span id="cabecera-titulo"></span>
+            <span id="cabecera-seccion"></span>
+          </div>
+          <div id="caja">
+            <article id="contenido" tabindex="-1"></article>
+          </div>
+          <div class="folios" aria-hidden="true">
+            <span id="folio-izq"></span>
+            <span id="folio-der"></span>
+          </div>
+        </div>
+        <button id="siguiente" class="pasar" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      <p id="posicion" role="status"></p>
+    </div>
+
+    <script>
+      import '../scripts/reader.ts';
+    </script>
+  </body>
+</html>
